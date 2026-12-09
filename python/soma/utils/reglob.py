@@ -1,6 +1,6 @@
 import os
 import regex
-from typing import Iterator
+from collections.abc import Iterator
 
 
 def reglob(root: str, pattern: str) -> Iterator[str]:
