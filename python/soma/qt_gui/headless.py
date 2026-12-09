@@ -93,7 +93,7 @@ def terminate_virtual_display():
             subprocess.call(['xpra', 'stop', str(display)])
 
     for p in temp_paths:
-        shutil.rmtree(p)
+        shutil.rmtree(p, ignore_errors=True)
     temp_paths = []
 
 
