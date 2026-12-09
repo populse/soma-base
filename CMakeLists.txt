@@ -2,7 +2,8 @@ cmake_minimum_required( VERSION 3.10 )
 find_package( brainvisa-cmake REQUIRED )
 BRAINVISA_PROJECT()
 
-find_package( python REQUIRED )
+cmake_policy( SET CMP0094 NEW )
+find_package( Python REQUIRED )
 
 BRAINVISA_DEPENDENCY( DEV DEPENDS "${BRAINVISA_PACKAGE_NAME}" RUN "= ${${BRAINVISA_PACKAGE_NAME}_VERSION}" )
 BRAINVISA_DEPENDENCY( RUN DEPENDS python RUN ">= ${PYTHON_SHORT_VERSION}" )
@@ -24,5 +25,6 @@ BRAINVISA_CREATE_CMAKE_CONFIG_FILES()
 
 # tests
 enable_testing()
+cmake_path( GET Python_EXECUTABLE FILENAME Python_EXECUTABLE_NAME )
 brainvisa_add_test( soma-base-tests
-          "${PYTHON_EXECUTABLE_NAME}" "-m" "soma.tests.test_soma_base" )
+          "${Python_EXECUTABLE_NAME}" "-m" "soma.tests.test_soma_base" )
