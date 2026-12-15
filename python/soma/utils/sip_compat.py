@@ -28,13 +28,19 @@ def sip4_to_sip6_enums(module, recursive=True):
 
         done.add(id(module))
         enums = set()
-        for iname, item in module.__dict__.items():
-            if type(item).__name__ == 'enumtype' and id(item) not in done:
-                enums.add(item)
-                done.add(id(item))
-            elif inspect.isclass(item) or (recursive
-                                           and inspect.ismodule(item)):
-                todo.append(item)
+        try:
+            for iname, item in module.__dict__.items():
+                if type(item).__name__ == 'enumtype' and id(item) not in done:
+                    enums.add(item)
+                    done.add(id(item))
+                elif inspect.isclass(item) or (recursive
+                                               and inspect.ismodule(item)):
+                    todo.append(item)
+        except Exception:
+            # avoid any problem in module dict iteration. It can happen
+            # in C modules with missing symbols.
+            # in that case, just do nothing.
+            pass
         if enums:
             for iname, item in module.__dict__.items():
                 if type(item) in enums:
@@ -70,13 +76,19 @@ def sip6_to_sip4(module, recursive=True):
 
         done.add(id(module))
         enums = {}
-        for iname, item in module.__dict__.items():
-            if type(item) is enum.EnumMeta and id(item) not in done:
-                enums[iname] = item
-                done.add(id(item))
-            elif inspect.isclass(item) or (recursive
-                                           and inspect.ismodule(item)):
-                todo.append(item)
+        try:
+            for iname, item in module.__dict__.items():
+                if type(item) is enum.EnumMeta and id(item) not in done:
+                    enums[iname] = item
+                    done.add(id(item))
+                elif inspect.isclass(item) or (recursive
+                                               and inspect.ismodule(item)):
+                    todo.append(item)
+        except Exception:
+            # avoid any problem in module dict iteration. It can happen
+            # in C modules with missing symbols.
+            # in that case, just do nothing.
+            pass
         for iname, entype in enums.items():
             for name in entype._member_map_:
                 setattr(module, name, getattr(entype, name))
