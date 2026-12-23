@@ -11,7 +11,7 @@ version_extra
 
 version_major = 6
 version_minor = 0
-version_micro = 19
+version_micro = 20
 version_extra = ''
 _version_major = version_major
 _version_minor = version_minor
